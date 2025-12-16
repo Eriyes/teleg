@@ -1,0 +1,107 @@
+/* Синяя тема */
+.blue-theme {
+    --color-primary: #0a84ff;
+    --color-primary-rgb: 10, 132, 255;
+    --color-primary-light: #64d2ff;
+    --color-primary-dark: #007aff;
+    
+    --color-background: #0d1b2a;
+    --color-surface: #1b263b;
+    --color-surface-dark: #415a77;
+    
+    --color-text-primary: #e0e1dd;
+    --color-text-secondary: #778da9;
+    --color-text-tertiary: #415a77;
+    
+    --color-border: #1b263b;
+    --color-border-light: #415a77;
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Специфичные стили для синей темы */
+.blue-theme .message.incoming .message-content {
+    background: rgba(27, 38, 59, 0.9);
+    border-top-left-radius: 4px;
+}
+
+.blue-theme .message.outgoing .message-content {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+}
+
+.blue-theme .chat-item.active {
+    background: linear-gradient(90deg, rgba(10, 132, 255, 0.15), transparent);
+}
+
+.blue-theme .chat-item:hover {
+    background: var(--color-surface-dark);
+}
+
+.blue-theme .voice-message {
+    background: rgba(10, 132, 255, 0.2);
+}
+
+.blue-theme .voice-message:hover {
+    background: rgba(10, 132, 255, 0.25);
+}
+
+.blue-theme .selected-contact {
+    background: var(--color-primary);
+    color: white;
+}
+
+.blue-theme .role-badge.admin {
+    background: rgba(10, 132, 255, 0.3);
+    color: var(--color-primary-light);
+}
+
+.blue-theme .role-badge.owner {
+    background: rgba(255, 215, 0, 0.3);
+    color: #ffd700;
+}
+
+/* Уникальные акценты для синей темы */
+.blue-theme .logo-icon {
+    background: linear-gradient(135deg, #0a84ff, #64d2ff);
+}
+
+.blue-theme .tab-btn.active {
+    color: #64d2ff;
+    border-bottom-color: #64d2ff;
+}
+
+.blue-theme .online-status.active {
+    background: #00ff88;
+}
+
+/* Градиенты для синей темы */
+.blue-theme .avatar-img {
+    background: linear-gradient(135deg, #0a84ff, #64d2ff);
+}
+
+.blue-theme .group-avatar .avatar-img:nth-child(1) {
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+}
+
+.blue-theme .group-avatar .avatar-img:nth-child(2) {
+    background: linear-gradient(135deg, #ff2d55, #ff375f);
+}
+
+/* Особенности для синей темы */
+.blue-theme .modal-overlay {
+    background: rgba(13, 27, 42, 0.9);
+}
+
+.blue-theme .voice-record-indicator {
+    background: rgba(27, 38, 59, 0.95);
+    color: #e0e1dd;
+}
+
+.blue-theme .search-box:focus-within,
+.blue-theme .message-input-field:focus-within {
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2);
+}

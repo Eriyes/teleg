@@ -1,0 +1,186 @@
+/* Кастомные скроллбары */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-text-tertiary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--color-text-primary);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Тонкие скроллбары */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+/* Толстые скроллбары */
+.scrollbar-thick::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+/* Скроллбар с закруглениями */
+.scrollbar-rounded::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+}
+
+/* Инвертированный скроллбар */
+.scrollbar-inverted::-webkit-scrollbar-thumb {
+    background: var(--color-surface);
+}
+
+.scrollbar-inverted::-webkit-scrollbar-track {
+    background: var(--color-text-tertiary);
+}
+
+/* Плавная прокрутка */
+.scroll-smooth {
+    scroll-behavior: smooth;
+}
+
+/* Скрыть скроллбар но оставить функциональность */
+.scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+/* Скроллбар для темной темы */
+.dark-theme ::-webkit-scrollbar-thumb {
+    background: var(--color-text-tertiary);
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+}
+
+/* Скроллбар для модальных окон */
+.modal-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.dark-theme .modal-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Скроллбар для списка чатов */
+.chats-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chats-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Скроллбар для списка участников */
+.members-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.members-list::-webkit-scrollbar-track {
+    background: var(--color-surface);
+}
+
+/* Скроллбар для эмодзи панели */
+.emoji-grid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.emoji-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Стили для Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-text-tertiary) transparent;
+}
+
+.scrollbar-hidden {
+    scrollbar-width: none;
+}
+
+/* Кастомный контейнер со скроллом */
+.scroll-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Индикатор скролла */
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--spacing);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-xs);
+    z-index: 5;
+}
+
+.scroll-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-text-tertiary);
+    transition: var(--transition);
+}
+
+.scroll-dot.active {
+    background: var(--color-primary);
+    transform: scale(1.2);
+}
+
+/* Анимация скролла */
+@keyframes scrollHint {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.scroll-hint {
+    animation: scrollHint 1.5s ease-in-out infinite;
+}

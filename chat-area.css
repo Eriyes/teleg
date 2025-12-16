@@ -1,0 +1,300 @@
+/* Основная область чата */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    position: relative;
+}
+
+/* Шапка чата */
+.chat-header {
+    padding: var(--spacing) var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border-light);
+    background: var(--color-background);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
+}
+
+.chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+}
+
+.back-btn {
+    display: none;
+    width: var(--size-icon);
+    height: var(--size-icon);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: var(--color-surface-dark);
+    color: var(--color-text-primary);
+}
+
+.chat-user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+}
+
+.chat-user-details {
+    min-width: 0;
+}
+
+.chat-user-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 2px;
+    line-height: 1.3;
+}
+
+.chat-user-status {
+    font-size: 14px;
+    color: var(--color-text-tertiary);
+    font-weight: 400;
+}
+
+.chat-header-right {
+    display: flex;
+    align-items: center;
+}
+
+.chat-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* Контейнер сообщений */
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    background: var(--color-surface);
+}
+
+/* Поле ввода сообщений */
+.message-input-container {
+    padding: var(--spacing) var(--spacing-lg);
+    border-top: 1px solid var(--color-border-light);
+    background: var(--color-background);
+    position: relative;
+}
+
+.message-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--spacing);
+}
+
+.input-actions-left {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.input-actions-right {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* Панель эмодзи */
+.emoji-panel {
+    position: absolute;
+    bottom: 80px;
+    left: 20px;
+    right: 20px;
+    background: var(--color-background);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--color-border);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    max-height: 320px;
+    overflow: hidden;
+}
+
+.emoji-panel.active {
+    display: flex;
+    animation: slideInUp var(--transition) forwards;
+}
+
+.emoji-header {
+    padding: var(--spacing) var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.emoji-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing);
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.emoji-item {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 24px;
+    user-select: none;
+}
+
+.emoji-item:hover {
+    background: var(--color-surface);
+    transform: scale(1.1);
+}
+
+.emoji-categories {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-xs);
+}
+
+.emoji-category-btn {
+    padding: var(--spacing-sm) var(--spacing);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+}
+
+.emoji-category-btn:hover {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+.emoji-category-btn.active {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* Голосовой рекордер */
+.voice-recorder {
+    position: absolute;
+    bottom: 80px;
+    left: 20px;
+    right: 20px;
+    background: var(--color-background);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--color-border);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    animation: slideInUp var(--transition) forwards;
+}
+
+.voice-recorder.active {
+    display: flex;
+}
+
+.voice-recorder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing);
+}
+
+.recording-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.pulse-circle {
+    width: 12px;
+    height: 12px;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.recording-time {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.voice-waveform {
+    height: 60px;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.voice-recorder-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing);
+}
+
+.record-duration {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    flex: 1;
+    text-align: center;
+}
+
+.voice-lock-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing);
+    padding: var(--spacing-sm);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.voice-lock-hint.swiping {
+    background: rgba(var(--color-primary-rgb), 0.1);
+    color: var(--color-primary);
+    transform: translateY(-5px);
+}

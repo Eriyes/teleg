@@ -1,0 +1,795 @@
+/* Настройки группы */
+.group-info-section {
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.group-avatar-large {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.group-avatar-large .avatar-img {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+    border-radius: var(--radius-full);
+}
+
+.change-avatar-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.change-avatar-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.input-with-button {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.group-description {
+    margin-top: 16px;
+    text-align: left;
+}
+
+.description-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.description-text {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 8px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    min-height: 40px;
+}
+
+.description-input {
+    font-family: inherit;
+    resize: vertical;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.member-count {
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+/* Контейнер для участников с прокруткой */
+.members-container {
+    position: relative;
+    margin: 16px 0;
+}
+
+.members-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.members-list-wrapper {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.members-list {
+    max-height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: var(--transition);
+    min-height: 64px;
+}
+
+.member-item:last-child {
+    border-bottom: none;
+}
+
+.member-item:hover {
+    background: var(--surface);
+}
+
+.member-item.me {
+    background: rgba(0, 136, 204, 0.05);
+}
+
+.member-avatar {
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.member-avatar .avatar-img {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.member-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.member-role {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.role-badge {
+    background: var(--surface-dark);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.role-badge.admin {
+    background: rgba(0, 136, 204, 0.1);
+    color: var(--primary);
+}
+
+.role-badge.owner {
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.member-online {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.online-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--online);
+    border-radius: 50%;
+}
+
+.member-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.member-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.member-action-btn:hover {
+    background: var(--surface-dark);
+    color: var(--text-primary);
+}
+
+/* Кнопки перелистывания */
+.members-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
+    opacity: 0.8;
+}
+
+.members-nav:hover {
+    background: var(--surface);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.members-nav.prev {
+    left: -16px;
+}
+
+.members-nav.next {
+    right: -16px;
+}
+
+.members-nav.hidden {
+    display: none;
+}
+
+/* Кнопки действий */
+.actions-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-danger {
+    background: #ff3b30;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #ff2d20;
+}
+
+.btn-success {
+    background: var(--online);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #2da44a;
+}
+
+/* Меню участника - переработанное */
+.modal-content.small {
+    max-width: 320px;
+    min-width: 280px;
+}
+
+.member-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.member-menu-header .avatar-img {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+}
+
+.member-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-role {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: var(--radius);
+    text-align: left;
+    width: 100%;
+    font-size: 14px;
+}
+
+.menu-action-btn:hover {
+    background: var(--surface);
+}
+
+.menu-action-btn i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.menu-action-btn.text-danger {
+    color: #ff3b30;
+}
+
+.menu-action-btn.text-danger:hover {
+    background: rgba(255, 59, 48, 0.1);
+}
+
+.menu-action-btn.text-success {
+    color: var(--online);
+}
+
+.menu-action-btn.text-success:hover {
+    background: rgba(52, 199, 89, 0.1);
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-text:hover {
+    background: var(--surface);
+}
+
+/* Оверлей для добавления участников */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-overlay-content {
+    background: var(--background);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Индикатор прокрутки */
+.scroll-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    z-index: 5;
+}
+
+.scroll-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+    transition: var(--transition);
+}
+
+.scroll-dot.active {
+    background: var(--primary);
+    transform: scale(1.2);
+}
+
+/* Компактный вид для многих кнопок */
+.compact-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.compact-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+    .members-nav {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+    
+    .members-nav.prev {
+        left: -12px;
+    }
+    
+    .members-nav.next {
+        right: -12px;
+    }
+    
+    .compact-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .menu-action-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+    
+    .member-item {
+        padding: 10px 12px;
+    }
+}
+
+/* Красивое создание группового чата */
+.create-group-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.create-group-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.create-group-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto var(--spacing-lg);
+    position: relative;
+    cursor: pointer;
+}
+
+.create-group-avatar .avatar-img {
+    width: 100%;
+    height: 100%;
+    font-size: 40px;
+    border: 3px dashed var(--color-border);
+    transition: var(--transition);
+}
+
+.create-group-avatar:hover .avatar-img {
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+.create-group-avatar .change-avatar-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.create-group-avatar .change-avatar-btn:hover {
+    background: var(--color-primary-dark);
+    transform: scale(1.1);
+}
+
+/* Красивая форма ввода */
+.create-group-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.form-group-fancy {
+    position: relative;
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group-fancy label {
+    position: absolute;
+    top: -10px;
+    left: var(--spacing);
+    background: var(--color-background);
+    padding: 0 var(--spacing-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-primary);
+    z-index: 2;
+}
+
+.form-input-fancy {
+    width: 100%;
+    padding: var(--spacing-lg) var(--spacing);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.form-input-fancy:focus {
+    border-color: var(--color-primary);
+    background: var(--color-background);
+    box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.1);
+    outline: none;
+}
+
+/* Красивый список контактов */
+.contacts-selection {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.contact-selection-item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing) var(--spacing-lg);
+    cursor: pointer;
+    transition: var(--transition);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.contact-selection-item:last-child {
+    border-bottom: none;
+}
+
+.contact-selection-item:hover {
+    background: var(--color-surface-dark);
+    transform: translateX(5px);
+}
+
+.contact-selection-item.selected {
+    background: rgba(var(--color-primary-rgb), 0.1);
+    border-left: 4px solid var(--color-primary);
+}
+
+.contact-selection-checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-border);
+    margin-right: var(--spacing);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.contact-selection-item.selected .contact-selection-checkbox {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.contact-selection-item.selected .contact-selection-checkbox::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Выбранные контакты красиво */
+.selected-contacts-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing);
+    padding: var(--spacing);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    min-height: 60px;
+    border: 2px dashed var(--color-border-light);
+    transition: var(--transition);
+}
+
+.selected-contacts-preview.has-contacts {
+    border-color: var(--color-primary);
+    background: rgba(var(--color-primary-rgb), 0.05);
+}
+
+.selected-contact-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing);
+    background: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: 14px;
+    font-weight: 500;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.selected-contact-badge .remove-contact {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 10px;
+    transition: var(--transition);
+}
+
+.selected-contact-badge .remove-contact:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Кнопка создания группы */
+.create-group-btn {
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing);
+    margin-top: var(--spacing-xl);
+    box-shadow: var(--shadow);
+}
+
+.create-group-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.create-group-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.create-group-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.create-group-btn i {
+    font-size: 18px;
+}
+
+/* Анимации */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Подсказка для создания группы */
+.create-group-hint {
+    text-align: center;
+    color: var(--color-text-tertiary);
+    font-size: 14px;
+    margin-top: var(--spacing);
+    padding: var(--spacing);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--color-primary);
+}

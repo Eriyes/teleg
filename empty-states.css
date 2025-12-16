@@ -1,0 +1,111 @@
+/* Стили для пустых состояний */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.empty-state-icon {
+    font-size: 64px;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.empty-state-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-state-description {
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 300px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.empty-state-actions {
+    display: flex;
+    gap: var(--spacing);
+    margin-top: var(--spacing-lg);
+}
+
+/* Варианты пустых состояний */
+.empty-state-chats .empty-state-icon {
+    color: var(--color-primary);
+}
+
+.empty-state-contacts .empty-state-icon {
+    color: var(--color-success);
+}
+
+.empty-state-calls .empty-state-icon {
+    color: var(--color-away);
+}
+
+.empty-state-messages .empty-state-icon {
+    color: var(--color-text-tertiary);
+}
+
+/* Пустое состояние для медиа */
+.empty-state-media {
+    padding: var(--spacing-2xl) var(--spacing-xl);
+}
+
+.empty-state-media .empty-state-icon {
+    font-size: 80px;
+}
+
+/* Адаптивные пустые состояния */
+@media (max-width: 768px) {
+    .empty-state {
+        padding: var(--spacing-lg);
+    }
+    
+    .empty-state-icon {
+        font-size: 48px;
+    }
+    
+    .empty-state-title {
+        font-size: 18px;
+    }
+    
+    .empty-state-description {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .empty-state {
+        padding: var(--spacing);
+    }
+    
+    .empty-state-icon {
+        font-size: 40px;
+    }
+    
+    .empty-state-title {
+        font-size: 16px;
+    }
+    
+    .empty-state-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .empty-state-actions .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,61 @@
+/* Светлая тема (по умолчанию) */
+.light-theme {
+    --color-primary: #0088cc;
+    --color-primary-rgb: 0, 136, 204;
+    --color-primary-light: #53bdeb;
+    --color-primary-dark: #0077b3;
+    
+    --color-background: #ffffff;
+    --color-surface: #f8f9fa;
+    --color-surface-dark: #e9ecef;
+    
+    --color-text-primary: #212529;
+    --color-text-secondary: #6c757d;
+    --color-text-tertiary: #adb5bd;
+    
+    --color-border: #dee2e6;
+    --color-border-light: #e9ecef;
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* Специфичные стили для светлой темы */
+.light-theme .message.incoming .message-content {
+    background: rgba(255, 255, 255, 0.9);
+    border-top-left-radius: 4px;
+}
+
+.light-theme .message.outgoing .message-content {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+}
+
+.light-theme .chat-item.active {
+    background: linear-gradient(90deg, rgba(0, 136, 204, 0.05), transparent);
+}
+
+.light-theme .voice-message {
+    background: rgba(0, 136, 204, 0.1);
+}
+
+.light-theme .voice-message:hover {
+    background: rgba(0, 136, 204, 0.15);
+}
+
+.light-theme .selected-contact {
+    background: var(--color-primary);
+    color: white;
+}
+
+.light-theme .role-badge.admin {
+    background: rgba(0, 136, 204, 0.1);
+    color: var(--color-primary);
+}
+
+.light-theme .role-badge.owner {
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}

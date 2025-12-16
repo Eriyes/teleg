@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byteram</title>
+    
+    <!-- Иконки и шрифты -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    
+    <!-- Core styles (обязательные) -->
+    <link rel="stylesheet" href="css/core/variables.css">
+    <link rel="stylesheet" href="css/core/reset.css">
+    <link rel="stylesheet" href="css/core/typography.css">
+    <link rel="stylesheet" href="css/core/animations.css">
+    
+    <!-- Component styles (компоненты) -->
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/forms.css">
+    <link rel="stylesheet" href="css/components/modals.css">
+    <link rel="stylesheet" href="css/components/avatars.css">
+    <link rel="stylesheet" href="css/components/scrollbars.css">
+    <link rel="stylesheet" href="css/components/sliders.css">
+    <link rel="stylesheet" href="css/components/group-settings.css">
+
+    <!-- Layout styles (макеты) -->
+    <link rel="stylesheet" href="css/layout/sidebar.css">
+    <link rel="stylesheet" href="css/layout/chat-area.css">
+    <link rel="stylesheet" href="css/layout/responsive.css">
+    
+    <!-- Utility styles (утилиты) -->
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/features/empty-states.css">
+    
+    <!-- Feature styles (фичи) -->
+    <link rel="stylesheet" href="css/chats.css">
+    <link rel="stylesheet" href="css/messages.css">
+    <link rel="stylesheet" href="css/groups.css">
+    <link rel="stylesheet" href="css/voice.css">
+    <link rel="stylesheet" href="css/settings.css">
+    
+    <!-- Theme styles (темы - только одна активна) -->
+    <link rel="stylesheet" href="css/themes/light.css" id="theme-light" disabled>
+    <link rel="stylesheet" href="css/themes/dark.css" id="theme-dark">
+    <link rel="stylesheet" href="css/themes/blue.css" id="theme-blue" disabled>
+    
+    <style>
+        /* Инлайн стили для критического CSS */
+        .telegram-app { 
+            display: flex; 
+            height: 100vh; 
+            background: var(--color-surface);
+        }
+        .sidebar { 
+            background: var(--color-background);
+            border-right: 1px solid var(--color-border-light);
+        }
+        .chat-area { 
+            background: var(--color-surface);
+        }
+        
+        /* Загрузочный экран */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <!-- Загрузочный экран (убирается после загрузки) -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-logo">T</div>
+    </div>
+
+    <div class="telegram-app">
+        <!-- Боковая панель с чатами -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="header-left">
+                    <div class="logo">
+                        <div class="logo-icon">B</div>
+                        <span class="logo-text">Byteram</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="new-chat-btn" title="Новый чат">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="icon-btn" id="menu-toggle" title="Меню">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Поиск" id="search-input" class="search-input">
+                </div>
+            </div>
+            
+            <div class="chats-tabs">
+                <button class="tab-btn active" data-tab="chats">
+                    <i class="fas fa-comment-alt"></i>
+                    <span>Чаты</span>
+                </button>
+                <button class="tab-btn" data-tab="contacts">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Контакты</span>
+                </button>
+                <button class="tab-btn" data-tab="calls">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Звонки</span>
+                </button>
+            </div>
+            
+            <div class="chats-list" id="chats-list">
+                <!-- Список чатов будет заполнен через JavaScript -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">
+                        <div class="avatar-img">А</div>
+                        <div class="online-status active"></div>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Александр</div>
+                        <div class="user-status" id="user-status">в сети</div>
+                    </div>
+                    <button class="icon-btn" id="settings-btn" title="Настройки">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Основная область чата -->
+        <div class="chat-area" id="chat-area">
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <button class="back-btn" id="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="chat-user-info">
+                        <div class="chat-user-avatar" id="current-chat-avatar">
+                            <div class="avatar-img">Т</div>
+                            <div class="online-status"></div>
+                        </div>
+                        <div class="chat-user-details">
+                            <div class="chat-user-name" id="current-chat-name">Byteram</div>
+                            <div class="chat-user-status" id="current-chat-status">был(а) недавно</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-header-right">
+                    <div class="chat-actions">
+                        <button class="icon-btn" id="chat-search" title="Поиск в чате">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="icon-btn" id="voice-call" title="Голосовой звонок">
+                            <i class="fas fa-phone-alt"></i>
+                        </button>
+                        <button class="icon-btn" id="video-call" title="Видеозвонок">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="icon-btn" id="chat-menu" title="Меню чата">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messages-container">
+                <!-- Сообщения будут заполнены через JavaScript -->
+            </div>
+            
+            <div class="message-input-container">
+                <div class="message-input-wrapper">
+                    <div class="input-actions-left">
+                        <button class="icon-btn" id="attach-btn" title="Прикрепить файл">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="icon-btn" id="sticker-btn" title="Стикеры">
+                            <i class="fas fa-sticky-note"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="message-input-field">
+                        <textarea class="message-input" id="message-input" placeholder="Введите сообщение..." rows="1"></textarea>
+                        <div class="input-actions-right">
+                            <button class="icon-btn" id="voice-toggle" title="Голосовое сообщение">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="icon-btn" id="emoji-btn" title="Эмодзи">
+                                <i class="far fa-smile"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="send-button" id="send-button" title="Отправить">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <!-- Контейнер для записи голоса -->
+                <div class="voice-recorder" id="voice-recorder">
+                    <div class="voice-recorder-header">
+                        <div class="recording-indicator">
+                            <div class="pulse-circle"></div>
+                            <span>Запись...</span>
+                        </div>
+                        <div class="recording-time" id="recording-time">0:00</div>
+                    </div>
+                    
+                    <div class="voice-waveform" id="voice-waveform">
+                        <!-- Волны будут генерироваться динамически -->
+                    </div>
+                    
+                    <div class="voice-recorder-controls">
+                        <button class="voice-control-btn cancel" id="voice-cancel">
+                            <i class="fas fa-times"></i>
+                            <span>Отмена</span>
+                        </button>
+                        
+                        <button class="voice-control-btn delete" id="voice-delete" style="display: none;">
+                            <i class="fas fa-trash"></i>
+                            <span>Удалить</span>
+                        </button>
+                        
+                        <div class="record-duration">
+                            <span id="record-duration">0:00</span>
+                        </div>
+                        
+                        <button class="voice-control-btn send" id="voice-send">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Отправить</span>
+                        </button>
+                    </div>
+                    
+                    <div class="voice-lock-hint" id="voice-lock-hint">
+                        <i class="fas fa-lock"></i>
+                        <span>Потяните вверх для фиксации записи</span>
+                    </div>
+                </div>
+                
+                <!-- Панель эмодзи -->
+                <div class="emoji-panel" id="emoji-panel">
+                    <div class="emoji-header">
+                        <div class="emoji-categories" id="emoji-categories">
+                            <!-- Категории эмодзи будут заполнены через JavaScript -->
+                        </div>
+                    </div>
+                    <div class="emoji-grid" id="emoji-grid">
+                        <!-- Эмодзи будут заполнены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно создания чата -->
+        <div class="modal" id="create-chat-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Создать групповой чат</h2>
+                    <button class="modal-close" id="create-chat-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="chat-name">Название группы</label>
+                        <input type="text" id="chat-name" placeholder="Введите название группы" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Добавить участников</label>
+                        <div class="contacts-search">
+                            <input type="text" id="contacts-search" placeholder="Поиск контактов..." class="form-input">
+                        </div>
+                        <div class="contacts-list" id="contacts-list">
+                            <!-- Список контактов будет заполнен через JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="selected-contacts" id="selected-contacts">
+                        <!-- Выбранные участники будут отображаться здесь -->
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" id="cancel-create">Отмена</button>
+                        <button class="btn btn-primary" id="create-group">Создать группу</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно добавления участников (старое) -->
+        <div class="modal" id="add-members-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Добавить участников</h2>
+                    <button class="modal-close" id="add-members-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="contacts-search">
+                            <input type="text" id="add-members-search" placeholder="Поиск контактов..." class="form-input">
+                        </div>
+                        <div class="contacts-list" id="add-members-list">
+                            <!-- Список контактов будет заполнен через JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="selected-contacts" id="selected-members">
+                        <!-- Выбранные участники будут отображаться здесь -->
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" id="cancel-add">Отмена</button>
+                        <button class="btn btn-primary" id="add-members">Добавить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Оверлей для добавления участников (новый) -->
+        <div class="modal-overlay" id="add-members-overlay">
+            <div class="modal-overlay-content">
+                <div class="modal-header">
+                    <h2>Добавить участников</h2>
+                    <button class="modal-close" id="add-members-overlay-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="contacts-search">
+                            <input type="text" id="add-members-overlay-search" placeholder="Поиск контактов..." class="form-input">
+                        </div>
+                        <div class="contacts-list" id="add-members-overlay-list">
+                            <!-- Список контактов будет заполнен динамически -->
+                        </div>
+                    </div>
+                    
+                    <div class="selected-contacts" id="add-members-overlay-selected">
+                        <!-- Выбранные участники будут отображаться здесь -->
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" id="cancel-add-overlay">Отмена</button>
+                        <button class="btn btn-primary" id="add-members-overlay">Добавить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно настроек группы -->
+        <div class="modal" id="group-settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Настройки группы</h2>
+                    <button class="modal-close" id="group-settings-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="group-info-section">
+                        <div class="group-avatar-large">
+                            <div class="avatar-img" id="group-avatar-large">Г</div>
+                            <button class="change-avatar-btn" id="change-avatar">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group-name-input">Название группы</label>
+                            <div class="input-with-button">
+                                <input type="text" id="group-name-input" class="form-input" value="Работа">
+                                <button class="btn btn-small" id="save-group-name">Сохранить</button>
+                            </div>
+                        </div>
+                        
+                        <div class="group-description">
+                            <div class="description-header">
+                                <span>Описание</span>
+                                <button class="btn-text" id="edit-description">Изменить</button>
+                            </div>
+                            <div class="description-text" id="group-description-text">
+                                Рабочий чат для обсуждения проектов
+                            </div>
+                            <textarea class="description-input" id="group-description-input" 
+                                      style="display: none;" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <div class="members-list-header">
+                            <h3>Участники <span class="member-count" id="member-count">5</span></h3>
+                            <div class="actions-row">
+                                <button class="btn btn-small btn-success" id="invite-link-btn">
+                                    <i class="fas fa-link"></i>
+                                    Ссылка
+                                </button>
+                                <button class="btn btn-small btn-primary" id="add-member-overlay-btn">
+                                    <i class="fas fa-user-plus"></i>
+                                    Добавить
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="members-container">
+                            <button class="members-nav prev" id="prev-member" title="Предыдущие">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            
+                            <div class="members-list-wrapper">
+                                <div class="members-list" id="members-list">
+                                    <!-- Список участников будет заполнен динамически -->
+                                </div>
+                                <div class="scroll-indicator" id="scroll-indicator">
+                                    <!-- Индикатор прокрутки -->
+                                </div>
+                            </div>
+                            
+                            <button class="members-nav next" id="next-member" title="Следующие">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Управление группой</h3>
+                        <div class="compact-buttons">
+                            <button class="btn btn-secondary compact-btn" id="export-chat">
+                                <i class="fas fa-file-export"></i>
+                                Экспорт чата
+                            </button>
+                            <button class="btn btn-secondary compact-btn" id="notifications-settings">
+                                <i class="fas fa-bell"></i>
+                                Уведомления
+                            </button>
+                            <button class="btn btn-secondary compact-btn" id="media-files">
+                                <i class="fas fa-images"></i>
+                                Медиафайлы
+                            </button>
+                            <button class="btn btn-secondary compact-btn" id="group-links">
+                                <i class="fas fa-external-link-alt"></i>
+                                Ссылки
+                            </button>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-block" id="leave-group">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Покинуть группу
+                            </button>
+                            <button class="btn btn-danger btn-block" id="delete-group">
+                                <i class="fas fa-trash"></i>
+                                Удалить группу
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно управления участником -->
+        <div class="modal" id="member-menu-modal">
+            <div class="modal-content small">
+                <div class="modal-header">
+                    <div class="member-menu-header">
+                        <div class="member-avatar">
+                            <div class="avatar-img" id="member-menu-avatar">А</div>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name" id="member-menu-name">Алексей Иванов</div>
+                            <div class="member-role" id="member-menu-role">Участник</div>
+                        </div>
+                    </div>
+                    <button class="modal-close" id="member-menu-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="menu-actions">
+                        <button class="menu-action-btn" id="view-profile">
+                            <i class="fas fa-user"></i>
+                            <span>Профиль</span>
+                        </button>
+                        <button class="menu-action-btn" id="send-message">
+                            <i class="fas fa-comment"></i>
+                            <span>Написать сообщение</span>
+                        </button>
+                        <button class="menu-action-btn text-success" id="make-admin">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Сделать администратором</span>
+                        </button>
+                        <button class="menu-action-btn" id="remove-admin">
+                            <i class="fas fa-user"></i>
+                            <span>Убрать из администраторов</span>
+                        </button>
+                        <button class="menu-action-btn" id="mute-member">
+                            <i class="fas fa-volume-mute"></i>
+                            <span>Заглушить</span>
+                        </button>
+                        <button class="menu-action-btn text-danger" id="remove-member">
+                            <i class="fas fa-user-times"></i>
+                            <span>Исключить из группы</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно настроек -->
+        <div class="modal" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Настройки</h2>
+                    <button class="modal-close" id="settings-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h3>Внешний вид</h3>
+                        <div class="theme-selector">
+                            <div class="theme-option" data-theme="dark">
+                                <div class="theme-preview dark"></div>
+                                <span>Тёмная</span>
+                            </div>
+                            <div class="theme-option active" data-theme="light">
+                                <div class="theme-preview light"></div>
+                                <span>Светлая</span>
+                            </div>
+                            <div class="theme-option" data-theme="blue">
+                                <div class="theme-preview blue"></div>
+                                <span>Синяя</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Размер интерфейса</h3>
+                        <div class="scale-control">
+                            <div class="scale-label">
+                                <span>Масштаб интерфейса</span>
+                                <span id="scale-value">100%</span>
+                            </div>
+                            <input type="range" id="ui-scale" min="80" max="150" step="5" value="100" class="scale-slider">
+                            <div class="scale-ticks">
+                                <span>80%</span>
+                                <span>100%</span>
+                                <span>150%</span>
+                            </div>
+                        </div>
+                        
+                    <!-- Обновленная секция для шрифта (скроется через CSS) -->
+                    <div class="scale-control" id="font-size-slider-section">
+                        <div class="scale-label">
+                            <span>Размер шрифта</span>
+                            <span id="font-size-value">16px</span>
+                        </div>
+                        <input type="range" id="font-size" min="12" max="24" step="1" value="16" class="scale-slider">
+                        <div class="scale-ticks">
+                            <span>12px</span>
+                            <span>16px</span>
+                            <span>24px</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+                // Убираем загрузочный экран после загрузки
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = '0';
+                    loadingScreen.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => loadingScreen.remove(), 300);
+                }
+            }, 500);
+        });
+        
+        // Оптимизация загрузки CSS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Отложенная загрузка некритичных стилей
+            const nonCriticalStyles = [
+                'css/themes/blue.css',
+                'css/features/empty-states.css'
+            ];
+            
+            nonCriticalStyles.forEach(href => {
+                const link = document.createElement('link');
+                link.rel = 'preload';
+                link.as = 'style';
+                link.href = href;
+                link.onload = () => { link.rel = 'stylesheet'; };
+                document.head.appendChild(link);
+            });
+        });
+    </script>
+    
+
+    <script src="js/data.js"></script>
+    <script src="js/emoji.js"></script>
+    <script src="js/avatars.js"></script>
+    <script src="js/voice-recorder.js"></script>
+    <script src="js/group-manager.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

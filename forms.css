@@ -1,0 +1,207 @@
+/* Контейнер для формы */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    font-size: 14px;
+}
+
+/* Текстовые поля */
+.input {
+    width: 100%;
+    padding: var(--spacing) var(--spacing-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+    outline: none;
+}
+
+.input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+    background-color: var(--color-background);
+}
+
+.input::placeholder {
+    color: var(--color-text-tertiary);
+    font-weight: 400;
+}
+
+.input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Размеры инпутов */
+.input-sm {
+    padding: var(--spacing-sm) var(--spacing);
+    font-size: 13px;
+    height: 36px;
+}
+
+.input-md {
+    padding: var(--spacing) var(--spacing-md);
+    font-size: 14px;
+    height: 44px;
+}
+
+.input-lg {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 15px;
+    height: 52px;
+}
+
+/* Состояния инпутов */
+.input-error {
+    border-color: var(--color-danger);
+}
+
+.input-error:focus {
+    box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.1);
+}
+
+.input-success {
+    border-color: var(--color-success);
+}
+
+.input-success:focus {
+    box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.1);
+}
+
+/* Textarea */
+.textarea {
+    min-height: 80px;
+    resize: vertical;
+    line-height: 1.5;
+    padding: var(--spacing) var(--spacing-md);
+}
+
+/* Checkbox и Radio */
+.checkbox-container,
+.radio-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    gap: var(--spacing-sm);
+}
+
+.checkbox-input,
+.radio-input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.checkbox-label,
+.radio-label {
+    font-size: 14px;
+    color: var(--color-text-primary);
+}
+
+/* Поле поиска */
+.search-box {
+    position: relative;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: 0 var(--spacing);
+    height: 40px;
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.search-box:focus-within {
+    border-color: var(--color-primary);
+    background-color: var(--color-background);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+}
+
+.search-icon {
+    color: var(--color-text-tertiary);
+    font-size: 14px;
+    margin-right: var(--spacing-sm);
+}
+
+.search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    outline: none;
+}
+
+/* Сообщения об ошибках */
+.input-error-message {
+    color: var(--color-danger);
+    font-size: 12px;
+    margin-top: var(--spacing-xs);
+    display: none;
+}
+
+.input-error + .input-error-message {
+    display: block;
+}
+
+/* Группа инпутов */
+.input-group {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.input-group .input {
+    border-radius: 0;
+}
+
+.input-group .input:first-child {
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+}
+
+.input-group .input:last-child {
+    border-top-right-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+/* Поле ввода сообщения */
+.message-input-field {
+    flex: 1;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-sm) var(--spacing);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.message-input-field:focus-within {
+    background-color: var(--color-background);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+}
+
+.message-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: 15px;
+    outline: none;
+    resize: none;
+    max-height: 120px;
+    min-height: 24px;
+    line-height: 1.5;
+}

@@ -1,0 +1,402 @@
+/* Адаптивные стили для разных устройств */
+
+/* Планшеты (1024px и меньше) */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 340px;
+        min-width: 340px;
+    }
+    
+    .chat-header,
+    .message-input-container,
+    .sidebar-header,
+    .search-container {
+        padding: var(--spacing) var(--spacing);
+    }
+    
+    .modal-content {
+        max-width: 90%;
+    }
+}
+
+/* Мобильные устройства (768px и меньше) */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+        transform: translateX(0);
+        transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .sidebar.hidden {
+        transform: translateX(-100%);
+    }
+    
+    .chat-area {
+        width: 100%;
+    }
+    
+    .back-btn {
+        display: flex;
+    }
+    
+    .emoji-panel {
+        left: 10px;
+        right: 10px;
+        bottom: 70px;
+    }
+    
+    .emoji-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .voice-recorder {
+        left: 10px;
+        right: 10px;
+    }
+    
+    .modal {
+        padding: 10px;
+    }
+    
+    .modal-content {
+        max-height: 95vh;
+    }
+    
+    /* Адаптивные вкладки */
+    .chats-tabs {
+        position: sticky;
+        top: 0;
+        background: var(--color-background);
+        z-index: 10;
+    }
+    
+    /* Адаптивные кнопки действий */
+    .chat-actions {
+        gap: 4px;
+    }
+    
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    /* Уменьшаем отступы */
+    .chat-item {
+        padding: 10px 16px;
+    }
+    
+    .messages-container {
+        padding: 16px;
+    }
+    
+    /* Адаптивная панель эмодзи */
+    .emoji-category-btn {
+        min-width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .emoji-item {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+    }
+}
+
+/* Маленькие мобильные (480px и меньше) */
+@media (max-width: 480px) {
+    .sidebar-header,
+    .search-container,
+    .chat-header,
+    .message-input-container {
+        padding: 12px 16px;
+    }
+    
+    .chats-tabs {
+        padding: 0 16px;
+    }
+    
+    .chat-item {
+        padding: 10px 12px;
+        min-height: 68px;
+    }
+    
+    .chat-avatar .avatar-img {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+    
+    .messages-container {
+        padding: 12px;
+    }
+    
+    .modal-content {
+        max-height: 90vh;
+        max-width: 95%;
+    }
+    
+    .modal-body {
+        padding: 16px;
+    }
+    
+    .modal-header {
+        padding: 16px;
+    }
+    
+    /* Адаптивные кнопки в модалках */
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    .modal-actions .btn {
+        width: 100%;
+    }
+    
+    /* Адаптивная панель эмодзи */
+    .emoji-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        padding: 10px;
+    }
+    
+    .emoji-item {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+    
+    /* Адаптивные вкладки */
+    .tab-btn span {
+        display: none;
+    }
+    
+    .tab-btn i {
+        font-size: 18px;
+    }
+    
+    /* Адаптивная шапка чата */
+    .chat-user-name {
+        font-size: 16px;
+    }
+    
+    .chat-user-status {
+        font-size: 13px;
+    }
+    
+    /* Уменьшаем размер кнопки отправки */
+    .send-button {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* Адаптивный голосовой рекордер */
+    .voice-recorder {
+        padding: 12px;
+    }
+    
+    .voice-recorder-controls {
+        flex-wrap: wrap;
+    }
+    
+    .voice-control-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .record-duration {
+        order: -1;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* Очень маленькие экраны (360px и меньше) */
+@media (max-width: 360px) {
+    .emoji-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .chat-user-name {
+        font-size: 15px;
+    }
+    
+    .chat-user-avatar .avatar-img {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .message-input-field {
+        min-height: 40px;
+        padding: 8px 12px;
+    }
+    
+    .input-actions-left,
+    .input-actions-right {
+        gap: 4px;
+    }
+    
+    .icon-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}
+
+/* Портретный режим */
+@media (max-height: 600px) {
+    .messages-container {
+        padding: 12px;
+    }
+    
+    .emoji-panel {
+        max-height: 250px;
+    }
+    
+    .modal-content {
+        max-height: 85vh;
+    }
+    
+    .chat-header {
+        min-height: 60px;
+        padding: 10px 16px;
+    }
+}
+
+/* Ландшафтный режим для мобильных */
+@media (max-height: 500px) and (orientation: landscape) {
+    .sidebar-footer {
+        display: none;
+    }
+    
+    .search-container {
+        padding: 8px 16px;
+    }
+    
+    .chats-list {
+        max-height: calc(100vh - 160px);
+    }
+    
+    .emoji-panel {
+        max-height: 200px;
+    }
+    
+    .voice-recorder {
+        bottom: 60px;
+    }
+}
+
+/* Высокий DPI экраны */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .avatar-img,
+    .logo-icon,
+    .icon-btn {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .border,
+    .border-light {
+        border-width: 0.5px;
+    }
+}
+
+/* Темная тема медиа запросы */
+@media (prefers-color-scheme: dark) {
+    body:not(.light-theme):not(.blue-theme) {
+        color-scheme: dark;
+    }
+}
+
+/* Печать */
+@media print {
+    .sidebar,
+    .message-input-container,
+    .chat-actions,
+    .back-btn {
+        display: none !important;
+    }
+    
+    .chat-area {
+        position: static;
+    }
+    
+    .messages-container {
+        overflow: visible;
+        height: auto;
+    }
+    
+    .message {
+        break-inside: avoid;
+    }
+}
+
+/* Устройства с hover поддержкой */
+@media (hover: hover) and (pointer: fine) {
+    .chat-item:hover,
+    .member-item:hover,
+    .contact-item:hover {
+        transform: translateX(4px);
+    }
+    
+    .message:hover {
+        transform: translateY(-2px);
+    }
+    
+    .icon-btn:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* Устройства без hover (тач) */
+@media (hover: none) and (pointer: coarse) {
+    .chat-item:active,
+    .member-item:active,
+    .contact-item:active {
+        background: var(--color-surface-dark);
+        transform: scale(0.98);
+    }
+    
+    .icon-btn:active {
+        transform: scale(0.95);
+        background: var(--color-surface-dark);
+    }
+    
+    /* Увеличиваем тач-таргеты */
+    .btn,
+    .icon-btn,
+    .tab-btn,
+    .menu-item {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    input,
+    textarea,
+    select {
+        font-size: 16px; /* Предотвращает зум в iOS */
+    }
+}
+
+/* Адаптация для foldable устройств */
+@media (screen-spanning: single-fold-vertical) {
+    .telegram-app {
+        display: flex;
+        flex-direction: row;
+    }
+    
+    .sidebar {
+        width: 50%;
+    }
+    
+    .chat-area {
+        width: 50%;
+    }
+}

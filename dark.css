@@ -1,0 +1,102 @@
+/* Темная тема */
+.dark-theme {
+    --color-primary: #0a84ff;
+    --color-primary-rgb: 10, 132, 255;
+    --color-primary-light: #64d2ff;
+    --color-primary-dark: #007aff;
+    
+    --color-background: #000000;
+    --color-surface: #1c1c1e;
+    --color-surface-dark: #2c2c2e;
+    
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #8e8e93;
+    --color-text-tertiary: #636366;
+    
+    --color-border: #38383a;
+    --color-border-light: #2c2c2e;
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.7);
+    --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.8);
+}
+
+/* Специфичные стили для темной темы */
+.dark-theme .message.incoming .message-content {
+    background: rgba(44, 44, 46, 0.9);
+    border-top-left-radius: 4px;
+}
+
+.dark-theme .message.outgoing .message-content {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+}
+
+.dark-theme .chat-item.active {
+    background: linear-gradient(90deg, rgba(10, 132, 255, 0.1), transparent);
+}
+
+.dark-theme .chat-item:hover {
+    background: var(--color-surface-dark);
+}
+
+.dark-theme .voice-message {
+    background: rgba(10, 132, 255, 0.15);
+}
+
+.dark-theme .voice-message:hover {
+    background: rgba(10, 132, 255, 0.2);
+}
+
+.dark-theme .selected-contact {
+    background: var(--color-primary);
+    color: white;
+}
+
+.dark-theme .role-badge.admin {
+    background: rgba(10, 132, 255, 0.2);
+    color: var(--color-primary-light);
+}
+
+.dark-theme .role-badge.owner {
+    background: rgba(255, 204, 0, 0.2);
+    color: #ffcc00;
+}
+
+/* Корректировки для темной темы */
+.dark-theme .form-input,
+.dark-theme .search-box,
+.dark-theme .message-input-field {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+.dark-theme .form-input:focus,
+.dark-theme .search-box:focus-within,
+.dark-theme .message-input-field:focus-within {
+    background: var(--color-surface-dark);
+}
+
+.dark-theme .modal-overlay {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.dark-theme .voice-record-indicator {
+    background: rgba(28, 28, 30, 0.95);
+    color: white;
+}
+
+/* Улучшения контраста для темной темы */
+.dark-theme .text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.dark-theme .text-tertiary {
+    color: var(--color-text-tertiary);
+}
+
+.dark-theme .border,
+.dark-theme .border-light {
+    border-color: var(--color-border);
+}

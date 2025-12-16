@@ -1,0 +1,254 @@
+/* Обновлённый дизайн чатов как в оригинальном Telegram */
+.chats-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+.chat-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--background);
+    min-height: 72px;
+}
+
+.chat-item:hover {
+    background: var(--surface);
+}
+
+.chat-item.active {
+    background: linear-gradient(90deg, rgba(0, 136, 204, 0.05), transparent);
+}
+
+.chat-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    background: var(--primary);
+    border-radius: 0 2px 2px 0;
+}
+
+.chat-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.chat-avatar .avatar-img {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.group-avatar {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.group-avatar .avatar-img {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+}
+
+.group-avatar .avatar-img:nth-child(1) {
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, #34c759, #30d158);
+}
+
+.group-avatar .avatar-img:nth-child(2) {
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(135deg, #5856d6, #5ac8fa);
+}
+
+.chat-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.chat-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.group-icon {
+    color: var(--text-tertiary);
+    font-size: 14px;
+}
+
+.chat-time {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.chat-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    min-height: 20px;
+}
+
+.last-sender {
+    color: var(--primary);
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.last-message-text {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.message-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    font-size: 16px;
+}
+
+.message-status-indicator .unread {
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.message-status-indicator .read {
+    color: var(--primary);
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+.message-status-indicator .sent {
+    color: var(--text-tertiary);
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+.chat-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.unread-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 12px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pinned-indicator {
+    color: var(--text-tertiary);
+    font-size: 12px;
+}
+
+/* Онлайн статус на аватарке */
+.online-status {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: var(--online);
+    border: 2px solid var(--background);
+    border-radius: var(--radius-full);
+    z-index: 2;
+}
+
+.online-status.inactive {
+    background: var(--offline);
+}
+
+.online-status.away {
+    background: var(--away);
+}
+
+/* Иконки для статусов сообщений */
+.status-icon {
+    font-size: 16px;
+    color: var(--text-tertiary);
+}
+
+.status-icon.read {
+    color: var(--primary);
+}
+
+.status-icon.unread {
+    color: var(--text-tertiary);
+}
+
+/* Заголовки секций */
+.section-header {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--background);
+}
+
+.section-header:first-child {
+    margin-top: 0;
+}
+
+.section-header:not(:first-child) {
+    margin-top: 8px;
+}
